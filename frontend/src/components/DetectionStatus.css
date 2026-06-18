@@ -1,0 +1,192 @@
+/* ==============================================================
+   DetectionStatus Styles
+   File: src/components/DetectionStatus.css
+   ============================================================== */
+
+.status-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+/* -- Header ----------------------------------------------------- */
+.status-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.status-icon { font-size: 14px; }
+
+.status-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* -- Status Indicator Block ------------------------------------- */
+.status-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.status-idle-state   { background-color: var(--idle-bg); }
+.status-safe-state   { background-color: var(--safe-bg); }
+.status-danger-state { background-color: var(--danger-bg); }
+
+/* Status pill badge */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.status-pill.idle {
+  background-color: var(--idle-bg);
+  color: var(--idle);
+  border-color: var(--idle-border);
+}
+
+.status-pill.safe {
+  background-color: var(--safe-bg);
+  color: var(--safe);
+  border-color: var(--safe-border);
+}
+
+.status-pill.danger {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+/* Status message */
+.status-message-text {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: left;
+  line-height: 1.5;
+  width: 100%;
+  padding: 8px 10px;
+  background-color: var(--bg-muted);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--border-normal);
+}
+
+.status-message-text.is-danger {
+  background-color: var(--danger-bg);
+  border-left-color: var(--danger);
+  color: var(--text-secondary);
+}
+
+/* -- Detections Section ----------------------------------------- */
+.detections-section {
+  padding: 16px 18px;
+}
+
+.detections-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.detections-title {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.detections-count {
+  font-size: 11px;
+  color: var(--blue);
+  background-color: var(--blue-light);
+  border: 1px solid var(--blue-border);
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-weight: 500;
+}
+
+.detections-empty {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 18px 0;
+  font-style: italic;
+}
+
+.detections-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.detection-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+}
+
+.detection-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detection-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+.detection-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Confidence progress bar */
+.confidence-bar-wrap {
+  width: 56px;
+  height: 4px;
+  background-color: var(--border-subtle);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.confidence-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background-color: var(--blue);
+  transition: width 0.3s ease;
+}
+
+.confidence-pct {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 28px;
+  text-align: right;
+}

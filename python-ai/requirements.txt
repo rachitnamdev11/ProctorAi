@@ -1,0 +1,33 @@
+# ======================================================
+# Python AI Service - Requirements
+# ======================================================
+# Install all with: venv/bin/pip install -r requirements.txt
+
+# FastAPI: web framework to create REST API endpoints
+fastapi==0.104.1
+
+# Uvicorn: ASGI server to run FastAPI app
+uvicorn==0.24.0
+
+# Ultralytics: YOLOv8 model loading and inference
+ultralytics==8.0.231
+
+# PyTorch: Deep learning backend used by YOLOv8
+# (installed automatically by ultralytics, listed here for clarity)
+torch
+
+# OpenCV: Image decoding, saving screenshots, and Haar cascade fallback
+# detect.py uses cv2 to decode base64 frames and save violation screenshots
+opencv-python==4.11.0.86
+
+# MediaPipe: Advanced facial landmarks for true pupil/gaze tracking
+mediapipe==0.10.9
+
+# Pillow: Image processing (used by ultralytics internally)
+Pillow==10.1.0
+
+# NumPy: Numerical array operations on image data
+numpy==1.24.4
+
+# Python-multipart: Required for FastAPI file upload support
+python-multipart==0.0.6

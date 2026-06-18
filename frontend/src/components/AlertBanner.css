@@ -1,0 +1,87 @@
+/* ==============================================================
+   AlertBanner Styles
+   File: src/components/AlertBanner.css
+   ============================================================== */
+
+.alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* -- Icon -------------------------------------------------------- */
+.alert-icon-wrap {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.alert-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  color: var(--danger);
+}
+
+/* -- Content ---------------------------------------------------- */
+.alert-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.alert-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--danger);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.alert-message {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* -- Screenshot Notice ------------------------------------------ */
+.alert-notice {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  align-self: center;
+  flex-shrink: 0;
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+}
+
+/* -- Dismiss Button --------------------------------------------- */
+.alert-dismiss {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background-color var(--transition);
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.alert-dismiss:hover {
+  color: var(--danger);
+  background-color: var(--danger-bg);
+}

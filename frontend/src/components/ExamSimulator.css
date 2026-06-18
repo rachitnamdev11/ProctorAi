@@ -1,0 +1,381 @@
+/* ==============================================================
+   ExamSimulator Styles
+   File: src/components/ExamSimulator.css
+   ============================================================== */
+
+.exam-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.exam-violation {
+  border-color: var(--danger-border);
+}
+
+/* -- Header ----------------------------------------------------- */
+.exam-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-muted);
+}
+
+.exam-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exam-icon {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.exam-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.exam-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* -- Timer ----------------------------------------------------- */
+.exam-timer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-normal);
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.timer-low {
+  background-color: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.timer-label {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.timer-value {
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+}
+
+.timer-low .timer-value {
+  color: var(--danger);
+}
+
+/* -- Violation Bar --------------------------------------------- */
+.exam-violation-bar {
+  background-color: var(--danger-bg);
+  border-bottom: 1px solid var(--danger-border);
+  padding: 8px 18px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--danger);
+  text-align: center;
+}
+
+/* -- Progress Bar ---------------------------------------------- */
+.exam-progress-wrap {
+  height: 3px;
+  background-color: var(--border-subtle);
+}
+
+.exam-progress-fill {
+  height: 100%;
+  background-color: var(--blue);
+  transition: width 0.4s ease;
+}
+
+/* -- Question Navigation Pills ---------------------------------- */
+.q-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 18px 8px;
+  flex-wrap: wrap;
+}
+
+.q-pill {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-normal);
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.q-pill:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.q-active {
+  background-color: var(--blue-light);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.q-answered {
+  background-color: var(--safe-bg);
+  border-color: var(--safe-border);
+  color: var(--safe);
+}
+
+.q-active.q-answered {
+  background-color: var(--blue-light);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.q-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* -- Question Section ------------------------------------------- */
+.question-section {
+  padding: 18px;
+}
+
+.question-num {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.question-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+/* -- Options --------------------------------------------------- */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.option-btn:hover {
+  background-color: var(--blue-light);
+  border-color: var(--blue-border);
+  color: var(--text-primary);
+}
+
+.option-selected {
+  background-color: var(--blue-light) !important;
+  border-color: var(--blue) !important;
+  color: var(--text-primary) !important;
+}
+
+.option-letter {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-subtle);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.option-selected .option-letter {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.option-text {
+  flex: 1;
+}
+
+.option-check {
+  font-size: 13px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* -- Footer ---------------------------------------------------- */
+.exam-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-muted);
+}
+
+.nav-btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-normal);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.nav-btn:not(:disabled):hover {
+  background-color: var(--bg-muted);
+  color: var(--text-primary);
+}
+
+.nav-btn-next {
+  background-color: var(--blue-light);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.nav-btn-next:not(:disabled):hover {
+  background-color: var(--blue) !important;
+  color: #ffffff !important;
+}
+
+.nav-btn-submit {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.nav-btn-submit:not(:disabled):hover {
+  background-color: var(--blue-hover) !important;
+  border-color: var(--blue-hover) !important;
+}
+
+/* -- Result Screen --------------------------------------------- */
+.exam-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 48px 30px;
+  text-align: center;
+}
+
+.result-emoji {
+  font-size: 40px;
+}
+
+.result-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.result-score {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.score-num {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-denom {
+  font-size: 20px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.result-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.result-violation-notice {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--warning);
+  background-color: var(--warning-bg);
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--warning-border);
+}
+
+.btn-retake {
+  margin-top: 8px;
+  padding: 9px 24px;
+  background-color: var(--blue);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.btn-retake:hover {
+  background-color: var(--blue-hover);
+}
