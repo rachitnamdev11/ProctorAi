@@ -20,7 +20,7 @@ const CAPTURE_INTERVAL_MS = 3000;
 //
 // Using the simple /detect alias added to server.js.
 // ---------------------------------------------------------
-const API_URL    = 'http://localhost:5001/detect';
+const API_URL    = 'http://localhost:5001/api/proctor/detect';
 const SESSION_ID = 'session-' + Date.now();
 
 

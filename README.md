@@ -1,119 +1,201 @@
-# ProctorAI – Real-Time AI Cheating Detection System
+# ProctorAI — AI-Powered Exam Proctoring SDK
 
-An AI-powered online exam proctoring system using **YOLOv8**, **FastAPI**, **Node.js**, and **React**. Detects cheating in real-time via webcam analysis.
+Real-time webcam-based cheating detection, packaged as a **plug-and-play SDK** that integrates into any exam platform in minutes.
 
-## 🏗️ Project Structure
+**Stack:** YOLOv8 · FastAPI · Node.js · React · Vanilla JS
 
-```
-CheatingDetectionUsingYolo/
-├── model/              → Original best.pt (source)
-├── python-ai/          → FastAPI + YOLOv8 detection service (Port 8000)
-│   ├── app.py
-│   ├── requirements.txt
-│   ├── venv/           → Python virtual environment
-│   └── model/best.pt   → Copy of your trained model
-├── node-backend/       → Express.js backend (Port 5001)
-│   ├── server.js
-│   ├── .env
-│   └── package.json
-├── sdk/
-│   └── proctor-sdk.js  → Reusable JavaScript SDK
-├── frontend/           → React + Vite UI (Port 5173)
-│   └── src/
-│       ├── App.jsx
-│       ├── hooks/useProctor.js
-│       └── components/
-│           ├── WebcamMonitor.jsx
-│           ├── DetectionStatus.jsx
-│           ├── AlertBanner.jsx
-│           ├── ExamSimulator.jsx
-│           └── ViolationsLog.jsx
-└── screenshots/        → Auto-saved violation images
-```
+---
 
-## 🚀 How to Start (3 terminals)
-
-### Terminal 1 — Python AI Service
-```bash
-cd python-ai
-venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000 --reload
-```
-
-### Terminal 2 — Node.js Backend
-```bash
-cd node-backend
-npm start
-```
-
-### Terminal 3 — React Frontend
-```bash
-cd frontend
-npm run dev
-```
-
-Then open **http://localhost:5173** in your browser.
-
-## 🔍 How It Works
-
-```
-React Frontend (Port 5173)
-       ↓  webcam frame (base64, every 3s)
-Node.js Backend (Port 5001)
-       ↓  forwards frame
-Python AI Service (Port 8000)
-       ↓  YOLOv8 inference
-       ↑  { cheating: true/false, detections: [...], message: "..." }
-Node.js Backend  ← saves screenshot if cheating
-       ↑  returns full result
-React Frontend   ← shows alert, logs violation
-```
-
-## 🚨 Cheating Rules
-
-| Detected Situation        | Result                         |
-|---------------------------|--------------------------------|
-| No person in frame        | `cheating: true` (face absent) |
-| More than 1 person        | `cheating: true` (multiple)    |
-| Mobile phone visible      | `cheating: true` (phone)       |
-| Normal: 1 person, no phone| `cheating: false`              |
-
-## 📱 SDK Integration
-
-To add ProctorAI to **any** existing exam platform:
+## 5-Line Integration
 
 ```html
-<!-- 1. Include SDK -->
-<script src="path/to/proctor-sdk.js"></script>
-
-<!-- 2. Initialize -->
+<script src="sdk/proctor-sdk.js"></script>
 <script>
-  ProctorAI.init({
-    apiUrl: "http://localhost:5001",
-    interval: 3000,
-    renderPreview: true,
-    onDetection: function(result) {
-      if (result.cheating) {
-        alert("Violation: " + result.message);
-      }
-    }
-  });
+  const proctor = new ProctorModule({ apiUrl: "http://localhost:5001" });
+  proctor.on("violation", (e) => console.warn("Violation:", e.message));
+  await proctor.initialize();
+  proctor.start();
 </script>
 ```
 
-## 📸 Screenshots
+---
 
-Violation screenshots are auto-saved to `screenshots/` with names like:
+## Project Structure
+
 ```
-violation_1716382103456_phone_detected.jpg
-violation_1716382110789_multiple_persons.jpg
+CheatingDetectionUsingYolo/
+├── python-ai/              → FastAPI + YOLOv8 AI service (Port 8000)
+│   ├── detect.py           ← Core detection logic (YOLO + MediaPipe)
+│   ├── main.py             ← FastAPI server entry point
+│   ├── config.py           ← Configuration from env vars
+│   ├── .env.example        ← Environment variable template
+│   └── requirements.txt
+│
+├── node-backend/           → Express.js proxy backend (Port 5001)
+│   ├── server.js
+│   ├── controllers/detectController.js
+│   ├── routes/detectRoute.js
+│   ├── middleware/
+│   │   ├── apiKey.js       ← Optional API key authentication
+│   │   └── rateLimit.js    ← Configurable rate limiting
+│   ├── .env                ← Active config (copy from .env.example)
+│   └── .env.example        ← Environment variable template
+│
+├── sdk/                    → Reusable ProctorAI SDK (main deliverable)
+│   ├── proctor-sdk.js      ← CJS build (script tag or require())
+│   ├── proctor-sdk.esm.js  ← ES module build (import)
+│   ├── proctor-sdk.config.js ← Config schema + validator
+│   ├── package.json        ← npm package metadata
+│   ├── react/
+│   │   ├── useProctorSDK.js   ← React hook adapter
+│   │   └── ProctorProvider.jsx ← React Context provider
+│   └── test/
+│       └── smoke.js        ← Self-contained test suite
+│
+├── examples/               → Integration examples
+│   ├── vanilla-html/index.html     ← No build step required
+│   ├── react-app/App.jsx           ← React/Vite example
+│   ├── nextjs-app/pages/exam.js    ← Next.js SSR-safe example
+│   └── express-integration/server.js ← Embed in existing Express app
+│
+├── docs/                   → Full documentation
+│   ├── integration-guide.md
+│   ├── api-reference.md
+│   ├── events-reference.md
+│   ├── configuration-guide.md
+│   └── migration-guide.md
+│
+├── frontend/               → Standalone React demo app (Port 5173)
+├── screenshots/            → Auto-saved violation images
+└── start.sh                → Convenience script (starts all services)
 ```
 
-## 🛠️ Tech Stack
+---
 
-| Layer        | Technology                    |
-|--------------|-------------------------------|
-| Frontend     | React, Vite, Vanilla CSS      |
-| Backend      | Node.js, Express.js, Axios    |
-| AI Service   | Python, FastAPI, YOLOv8       |
-| Detection    | Ultralytics, OpenCV, PyTorch  |
-| SDK          | Vanilla JavaScript            |
+## Quick Start
+
+### Start All Services
+
+```bash
+chmod +x start.sh && ./start.sh
+```
+
+**Or manually in 3 terminals:**
+
+```bash
+# Terminal 1 — Python AI
+cd python-ai && venv/bin/uvicorn main:app --port 8000 --reload
+
+# Terminal 2 — Node.js Backend
+cd node-backend && npm start
+
+# Terminal 3 — React Demo App (optional)
+cd frontend && npm run dev
+```
+
+Open `http://localhost:5173` for the demo app.
+
+---
+
+## SDK API
+
+```javascript
+const proctor = new ProctorModule(config);
+
+// Lifecycle
+await proctor.initialize();   // Request camera
+proctor.start();              // Begin monitoring
+proctor.stop();               // Release camera
+proctor.pause();              // Suspend (camera stays on)
+proctor.resume();             // Continue after pause
+
+// Events
+proctor.on("violation",              callback);  // CHEATING detected
+proctor.on("warning",                callback);  // SUSPICIOUS detected
+proctor.on("status",                 callback);  // Every detection cycle
+proctor.on("mobilePhoneDetected",    callback);  // Phone in frame
+proctor.on("multipleFacesDetected",  callback);  // > 1 face
+proctor.on("userAbsent",             callback);  // No face
+proctor.on("tabSwitchDetected",      callback);  // Tab/window switch
+proctor.on("escalation",             callback);  // N consecutive violations
+proctor.on("error",                  callback);  // Network/camera error
+
+// State
+proctor.getState();           // { isRunning, isPaused, violationCount, sessionId }
+proctor.getViolationCount();  // number
+proctor.isRunning();          // boolean
+proctor.getSessionId();       // string
+```
+
+---
+
+## Detection Rules
+
+| Detected Situation | Event | Status |
+|---|---|---|
+| Mobile phone visible | `mobilePhoneDetected`, `violation` | `CHEATING` |
+| More than 1 face | `multipleFacesDetected`, `violation` | `CHEATING` |
+| Looking left/right/up (N frames) | `violation` | `CHEATING` |
+| Looking left/right/up (< N frames) | `warning` | `SUSPICIOUS` |
+| Face not visible | `userAbsent`, `warning` | `SUSPICIOUS` |
+| Tab switch | `tabSwitchDetected`, `violation` | — |
+| Looking down / eyes closed | — | `SAFE` |
+| 1 face, facing forward | — | `SAFE` |
+
+---
+
+## Framework Examples
+
+| Framework | File |
+|---|---|
+| Vanilla HTML | [`examples/vanilla-html/index.html`](examples/vanilla-html/index.html) |
+| React / Vite | [`examples/react-app/App.jsx`](examples/react-app/App.jsx) |
+| Next.js | [`examples/nextjs-app/pages/exam.js`](examples/nextjs-app/pages/exam.js) |
+| Express.js | [`examples/express-integration/server.js`](examples/express-integration/server.js) |
+
+---
+
+## Documentation
+
+| Guide | Description |
+|---|---|
+| [Integration Guide](docs/integration-guide.md) | Step-by-step setup for all frameworks |
+| [API Reference](docs/api-reference.md) | All methods, hooks, and components |
+| [Events Reference](docs/events-reference.md) | All events and payload shapes |
+| [Configuration Guide](docs/configuration-guide.md) | All config options (SDK + Node.js + Python) |
+| [Migration Guide](docs/migration-guide.md) | Upgrading from v1 to v2 API |
+
+---
+
+## Backward-Compatible Legacy API
+
+The v1 `ProctorAI.init()` API still works unchanged:
+
+```javascript
+ProctorAI.init({
+  apiUrl:       "http://localhost:5001",
+  interval:     3000,
+  renderPreview: true,
+  onDetection:  (result) => { if (result.cheating) alert(result.message); }
+});
+```
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| AI Detection | Python, FastAPI, YOLOv8 (Ultralytics), MediaPipe |
+| Backend | Node.js, Express.js, Axios, Multer |
+| SDK | Vanilla JavaScript (no dependencies) |
+| React Adapter | React 16.8+ Hooks + Context |
+| Demo Frontend | React, Vite, CSS |
+
+---
+
+## Run Tests
+
+```bash
+cd sdk && node test/smoke.js
+```

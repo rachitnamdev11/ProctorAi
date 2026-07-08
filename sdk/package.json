@@ -1,0 +1,50 @@
+{
+  "name": "proctor-ai-sdk",
+  "version": "2.0.0",
+  "description": "Plug-and-play AI proctoring SDK — drop-in webcam-based cheating detection for any exam platform.",
+  "keywords": ["proctoring", "cheating-detection", "exam", "ai", "yolo", "sdk"],
+  "author": "ProctorAI",
+  "license": "MIT",
+  "main": "proctor-sdk.js",
+  "module": "proctor-sdk.esm.js",
+  "browser": "proctor-sdk.js",
+  "exports": {
+    ".": {
+      "import":  "./proctor-sdk.esm.js",
+      "require": "./proctor-sdk.js",
+      "default": "./proctor-sdk.js"
+    },
+    "./react": {
+      "import":  "./react/useProctorSDK.js",
+      "require": "./react/useProctorSDK.js"
+    },
+    "./config": {
+      "import":  "./proctor-sdk.config.js",
+      "require": "./proctor-sdk.config.js"
+    }
+  },
+  "files": [
+    "proctor-sdk.js",
+    "proctor-sdk.esm.js",
+    "proctor-sdk.config.js",
+    "react/",
+    "test/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node test/smoke.js"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
+  },
+  "peerDependenciesMeta": {
+    "react":     { "optional": true },
+    "react-dom": { "optional": true }
+  },
+  "repository": {
+    "type": "git",
+    "url":  "https://github.com/your-org/proctor-ai-sdk"
+  },
+  "homepage": "https://github.com/your-org/proctor-ai-sdk#readme"
+}

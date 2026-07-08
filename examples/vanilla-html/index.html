@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="proctor-config" content='{"apiUrl": "http://localhost:5001"}' />
+  <title>ProctorAI — Vanilla HTML Integration Example</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0a12;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: rgba(255,255,255,0.4);
+      font-size: 14px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 32px;
+      width: 100%;
+      max-width: 680px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.3px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4b5563;
+      flex-shrink: 0;
+      transition: background 0.3s ease;
+    }
+
+    .status-dot.active   { background: #22c55e; animation: pulse 2s infinite; }
+    .status-dot.cheating { background: #ef4444; animation: pulse 2s infinite; }
+    .status-dot.paused   { background: #f59e0b; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.6; transform: scale(0.85); }
+    }
+
+    .status-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .message {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      margin-top: 6px;
+      min-height: 20px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.1s ease;
+      letter-spacing: 0.2px;
+    }
+
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    #btn-start   { background: #22c55e; color: #fff; }
+    #btn-stop    { background: #ef4444; color: #fff; }
+    #btn-pause   { background: #f59e0b; color: #fff; }
+    #btn-resume  { background: #3b82f6; color: #fff; }
+
+    .violations-list {
+      list-style: none;
+      max-height: 200px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .violations-list li {
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.18);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .violation-time {
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 3px;
+      font-size: 11px;
+    }
+
+    .violation-msg {
+      color: #fca5a5;
+      font-weight: 500;
+    }
+
+    .empty-state {
+      color: rgba(255,255,255,0.25);
+      font-size: 13px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 11px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #ef4444;
+      color: #fff;
+      margin-left: 8px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+      margin-top: 4px;
+    }
+
+    .stat { font-size: 12px; color: rgba(255,255,255,0.35); }
+    .stat strong { color: rgba(255,255,255,0.7); }
+
+    code {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 12px;
+      background: rgba(255,255,255,0.05);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #a78bfa;
+    }
+
+    .session-info {
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+      margin-top: 12px;
+      font-family: 'SF Mono', monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>ProctorAI SDK</h1>
+  <p class="subtitle">Vanilla HTML Integration Example</p>
+
+  <!-- ── Status Card ───────────────────────────────────── -->
+  <div class="card">
+    <h2>Monitoring Status</h2>
+
+    <div class="status-row">
+      <div class="status-dot" id="status-dot"></div>
+      <span class="status-label" id="status-label">Not Started</span>
+    </div>
+
+    <p class="message" id="status-message">Click "Start Monitoring" to begin.</p>
+
+    <div class="stats">
+      <span class="stat">Checks: <strong id="stat-checks">0</strong></span>
+      <span class="stat">Session: <strong id="stat-session">—</strong></span>
+    </div>
+
+    <div class="controls">
+      <button id="btn-start"  onclick="startProctor()">▶ Start Monitoring</button>
+      <button id="btn-pause"  onclick="pauseProctor()"  disabled>⏸ Pause</button>
+      <button id="btn-resume" onclick="resumeProctor()" disabled>▶ Resume</button>
+      <button id="btn-stop"   onclick="stopProctor()"   disabled>⏹ Stop</button>
+    </div>
+
+    <p class="session-info" id="session-info"></p>
+  </div>
+
+  <!-- ── Violations Card ───────────────────────────────── -->
+  <div class="card">
+    <h2>
+      Violations Log
+      <span class="badge" id="violation-badge" style="display:none">0</span>
+    </h2>
+    <ul class="violations-list" id="violations-list">
+      <li class="empty-state">No violations recorded yet.</li>
+    </ul>
+  </div>
+
+  <!-- ── Code Example Card ─────────────────────────────── -->
+  <div class="card">
+    <h2>Integration Code</h2>
+    <p style="font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7">
+      This page uses <code>new ProctorModule(config)</code> with the event-based API.
+      The SDK is loaded via <code>&lt;script src="../../sdk/proctor-sdk.js"&gt;</code>.
+    </p>
+  </div>
+
+
+  <!-- ── Load the SDK ──────────────────────────────────── -->
+  <script src="../../sdk/proctor-sdk.js"></script>
+
+  <script>
+    // ── State ──────────────────────────────────────────────
+    let proctor = null;
+    let checksCount = 0;
+    const violations = [];
+
+    // ── DOM helpers ────────────────────────────────────────
+    const dot     = document.getElementById("status-dot");
+    const label   = document.getElementById("status-label");
+    const message = document.getElementById("status-message");
+    const badge   = document.getElementById("violation-badge");
+    const list    = document.getElementById("violations-list");
+
+    function setStatus(state, text, msg) {
+      dot.className    = "status-dot " + state;
+      label.textContent = text;
+      if (msg !== undefined) message.textContent = msg;
+    }
+
+    function setButtons(running, paused) {
+      document.getElementById("btn-start").disabled  = running;
+      document.getElementById("btn-pause").disabled  = !running || paused;
+      document.getElementById("btn-resume").disabled = !running || !paused;
+      document.getElementById("btn-stop").disabled   = !running;
+    }
+
+    function addViolation(event) {
+      violations.unshift(event);
+      badge.textContent = violations.length;
+      badge.style.display = "inline-flex";
+
+      // Remove empty state
+      const empty = list.querySelector(".empty-state");
+      if (empty) empty.remove();
+
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <div class="violation-time">${new Date(event.timestamp).toLocaleTimeString()}</div>
+        <div class="violation-msg">${event.message || "Violation detected"}</div>
+      `;
+      list.prepend(li);
+    }
+
+    // ── Initialize ProctorModule ───────────────────────────
+    function createProctorInstance() {
+      proctor = new ProctorModule({
+        apiUrl:          "http://localhost:5001",
+        captureInterval: 3000,
+        imageQuality:    0.75,
+        renderPreview:   true,
+        previewPosition: "bottom-right",
+        monitorTabSwitch: true,
+        sessionId:       null, // auto-generated
+        logging:         { enabled: true, level: "info" },
+      });
+
+      // ── Event listeners ────────────────────────────────
+      proctor.on("violation", (event) => {
+        setStatus("cheating", "⚠ Violation Detected", event.message);
+        addViolation(event);
+        checksCount++;
+        document.getElementById("stat-checks").textContent = checksCount;
+      });
+
+      proctor.on("warning", (event) => {
+        setStatus("active", "⚠ Warning", event.message);
+        checksCount++;
+        document.getElementById("stat-checks").textContent = checksCount;
+      });
+
+      proctor.on("status", (event) => {
+        if (event.type === "detection" && event.status === "SAFE") {
+          setStatus("active", "● Monitoring", event.message);
+          checksCount++;
+          document.getElementById("stat-checks").textContent = checksCount;
+        }
+        if (event.type === "paused")  setStatus("paused",  "⏸ Paused",  "Monitoring is paused.");
+        if (event.type === "resumed") setStatus("active",  "● Monitoring", "Monitoring resumed.");
+        if (event.type === "stopped") {
+          setStatus("", "Stopped", "Monitoring stopped.");
+          setButtons(false, false);
+        }
+      });
+
+      proctor.on("tabSwitchDetected", (event) => {
+        addViolation({ ...event, message: "Tab switch / window minimized." });
+      });
+
+      proctor.on("error", (event) => {
+        setStatus("", "Error", event.message);
+      });
+
+      document.getElementById("stat-session").textContent =
+        proctor.getSessionId().substring(0, 14) + "…";
+      document.getElementById("session-info").textContent =
+        "Session: " + proctor.getSessionId();
+    }
+
+    // ── Actions ────────────────────────────────────────────
+    async function startProctor() {
+      createProctorInstance();
+      setStatus("active", "Initializing…", "Requesting camera access…");
+      try {
+        await proctor.initialize();
+        proctor.start();
+        setStatus("active", "● Monitoring", "All clear — exam proceeding normally.");
+        setButtons(true, false);
+      } catch (err) {
+        setStatus("", "Error", err.message);
+      }
+    }
+
+    function pauseProctor() {
+      proctor?.pause();
+      setButtons(true, true);
+    }
+
+    function resumeProctor() {
+      proctor?.resume();
+      setButtons(true, false);
+    }
+
+    function stopProctor() {
+      proctor?.stop();
+      proctor = null;
+      setButtons(false, false);
+    }
+  </script>
+</body>
+</html>
