@@ -35,7 +35,7 @@ from ultralytics import YOLO
 # ── Logging setup ──────────────────────────────────────────
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("proctor-ai")
-logger.info("✅ torch.load patched for weights_only=False (PyTorch 2.6+ fix)")
+logger.info("torch.load patched for weights_only=False (PyTorch 2.6+ fix)")
 
 # ── App init ───────────────────────────────────────────────
 app = FastAPI(
@@ -66,7 +66,7 @@ if not os.path.exists(MODEL_PATH):
     )
 
 model = YOLO(MODEL_PATH)
-logger.info("✅ YOLOv8 model loaded successfully!")
+logger.info("YOLOv8 model loaded successfully!")
 
 # ── Labels that match your custom best.pt model ───────────
 # Run: python3 -c "from ultralytics import YOLO; m=YOLO('model/best.pt'); print(m.names)"
@@ -165,7 +165,7 @@ def analyze_detections(results) -> DetectionResponse:
             cheating=True,
             detections=detections,
             objects=object_labels,
-            message="⚠️ No face detected. Please face the camera.",
+            message="No face detected. Please face the camera.",
         )
 
     if face_count > 1:
@@ -173,7 +173,7 @@ def analyze_detections(results) -> DetectionResponse:
             cheating=True,
             detections=detections,
             objects=object_labels,
-            message=f"🚨 Multiple people detected ({face_count} faces in frame).",
+            message=f"Multiple people detected ({face_count} faces in frame).",
         )
 
     if phone_detected:
@@ -181,7 +181,7 @@ def analyze_detections(results) -> DetectionResponse:
             cheating=True,
             detections=detections,
             objects=object_labels,
-            message="📱 Mobile phone usage detected. Please put your phone away.",
+            message="Mobile phone usage detected. Please put your phone away.",
         )
 
     # All checks passed — safe

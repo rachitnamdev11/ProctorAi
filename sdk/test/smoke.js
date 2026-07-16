@@ -31,10 +31,10 @@ let failed = 0;
 function test(name, fn) {
   try {
     fn();
-    console.log(`  ✅ ${name}`);
+    console.log(`  ${name}`);
     passed++;
   } catch (err) {
-    console.error(`  ❌ ${name}`);
+    console.error(`  ${name}`);
     console.error(`     ${err.message}`);
     failed++;
   }

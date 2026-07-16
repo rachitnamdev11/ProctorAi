@@ -55,7 +55,7 @@ function rateLimit(req, res, next) {
   // ── Disabled mode ──────────────────────────────────────────
   if (!ENABLED) return next();
 
-  // ── Identify client ────────────────────────────────────────
+  // Identify client
   // Use X-Forwarded-For if behind a proxy/load balancer, fall back to req.ip
   const ip =
     (req.headers["x-forwarded-for"] || "").split(",")[0].trim() ||
@@ -72,7 +72,7 @@ function rateLimit(req, res, next) {
     return next();
   }
 
-  // ── Increment and check ────────────────────────────────────
+  // Increment and check
   entry.count += 1;
 
   if (entry.count > MAX_REQS) {
